@@ -17,6 +17,7 @@ ws/*.iml
 core/.DS_Store
 web/.DS_Store
 ws/.DS_Store
+PROGRESS_REPORT_PART1.md
 
 # git
 *.orig
