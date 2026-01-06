@@ -20,6 +20,10 @@
 
 		<skipTests>false</skipTests>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+		<maven.compiler.source>1.7</maven.compiler.source>
+		<maven.compiler.target>1.7</maven.compiler.target>
 
 		<!-- Project's source control URL -->
 		<git.url>git://github.com/OpenClinica/OpenClinica.git</git.url>
@@ -383,10 +387,11 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
-					<version>2.3.2</version>
+					<version>3.8.1</version>
 					<configuration>
-						<source>7</source>
-						<target>7</target>
+						<source>${maven.compiler.source}</source>
+						<target>${maven.compiler.target}</target>
+						<encoding>${maven.compiler.encoding}</encoding>
 						<compilerArgument>-Xlint:all</compilerArgument>
 					</configuration>
 				</plugin>
@@ -507,7 +512,7 @@
 				<plugin>
 					<groupId>org.jvnet.jaxb2.maven2</groupId>
 					<artifactId>maven-jaxb2-plugin</artifactId>
-					<version>0.7.5</version>
+					<version>0.13.2</version>
 					<executions>
 						<execution>
 							<phase>generate-sources</phase>
@@ -518,10 +523,24 @@
 					</executions>
 					<configuration>
 						<schemaDirectory>src/main/webapp/WEB-INF/schemas</schemaDirectory>
+						<!-- Force UTF-8 for generated sources to avoid unmappable characters -->
+						<encoding>UTF-8</encoding>
+						<args>
+							<arg>-encoding</arg>
+							<arg>UTF-8</arg>
+						</args>
 					</configuration>
 				</plugin>
 			</plugins>
 		</pluginManagement>
+
+		<plugins>
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>3.11.0.3922</version>
+			</plugin>
+		</plugins>
 
 		<resources>
 			<resource>
