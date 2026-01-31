@@ -1,0 +1,104 @@
+@startuml UC-002 Query Resolution Workflow
+!theme plain
+skinparam sequenceMessageAlign center
+
+title UC-002: Query Resolution Workflow (Discrepancy Management)
+autonumber
+
+actor "Data Manager" as DM
+actor "Site Investigator" as SI
+participant "Web UI" as UI #LightBlue
+participant "Query\nService" as Query #LightGreen
+participant "Notification\nService" as Notif #LightPink
+participant "Clinical\nDatabase" as DB #LightGray
+participant "Audit Trail\nService" as Audit #Orange
+
+== Query Creation Phase ==
+DM -> UI : Review data, identify discrepancy
+DM -> UI : Create new query on ItemData
+UI -> Query : Submit discrepancy note
+Query -> DB : INSERT discrepancy_note\n(status = NEW)
+DB --> Query : DiscrepancyNote ID
+Query -> Audit : Log query creation
+Audit -> DB : INSERT audit_log
+
+Query -> Notif : Send notification
+Notif -> SI : Email/SMS: "New query requires response"
+Query --> UI : Query created successfully
+UI --> DM : Display confirmation
+
+== Query Notification ==
+SI -> UI : Login and view dashboard
+UI -> Query : Get pending queries
+Query -> DB : SELECT discrepancy_notes\nWHERE status = OPEN
+DB --> Query : List of queries
+Query --> UI : Display queries for response
+UI --> SI : Show queries with details
+
+== Query Response Phase ==
+SI -> UI : Open query details
+SI -> UI : Enter response/correction
+UI -> Query : Submit query response
+
+Query -> DB : UPDATE discrepancy_note\n(response, status = ANSWERED)
+DB --> Query : Confirmation
+
+alt Data Correction Needed
+    Query -> DB : UPDATE item_data (new value)
+    DB --> Query : ItemData updated
+end
+
+Query -> Audit : Log response + data change
+Audit -> DB : INSERT audit_log
+
+Query -> Notif : Send notification
+Notif -> DM : Email: "Query answered"
+Query --> UI : Response submitted
+UI --> SI : Display confirmation
+
+== Query Review Phase ==
+DM -> UI : View answered queries
+UI -> Query : Get answered queries
+Query -> DB : SELECT WHERE status = ANSWERED
+DB --> Query : Answered queries
+Query --> UI : Display for review
+
+DM -> UI : Review response
+
+alt Response Acceptable
+    DM -> UI : Close query
+    UI -> Query : Close discrepancy note
+    Query -> DB : UPDATE discrepancy_note\n(status = CLOSED)
+    Query -> Audit : Log closure
+    Audit -> DB : INSERT audit_log
+    Query --> UI : Query closed
+    UI --> DM : Display confirmation
+else Response Not Acceptable
+    DM -> UI : Reopen query with reason
+    UI -> Query : Update query status
+    Query -> DB : UPDATE discrepancy_note\n(status = OPEN, new comment)
+    Query -> Audit : Log reopen
+    Query -> Notif : Send notification
+    Notif -> SI : Email: "Query reopened"
+    Query --> UI : Query reopened
+    UI --> DM : Display confirmation
+end
+
+== Query State Diagram ==
+note over Query
+  Query State Transitions:
+  
+  [NEW] → [OPEN] → [ANSWERED] → [CLOSED]
+                  ↓
+              [OPEN] (if rejected)
+                  ↓
+              [ESCALATED] (optional)
+end note
+
+note as N1
+  <b>Source:</b> OpenClinica GitHub Repository
+  <b>Packages:</b> org.akaza.openclinica.bean.managestudy.DiscrepancyNoteBean
+  <b>AI Tool:</b> Claude (Anthropic) via Gemini CLI
+end note
+
+@enduml

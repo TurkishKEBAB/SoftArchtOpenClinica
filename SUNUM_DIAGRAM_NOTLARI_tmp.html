@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SUNUM_DIAGRAM_NOTLARI.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%93%8A-openclinica-sunum---diagram-%C3%B6zet-notlar%C4%B1">📊 OpenClinica Sunum - Diagram Özet Notları</h1>
+<h2 id="%F0%9F%93%8C-chapter-3-mimari-g%C3%B6r%C3%BCn%C3%BCmler-architecture-views">📌 Chapter 3: Mimari Görünümler (Architecture Views)</h2>
+<h3 id="%F0%9F%94%B7-1-c4-context-diagram-sistem-ba%C4%9Flam-diyagram%C4%B1">🔷 1. C4 Context Diagram (Sistem Bağlam Diyagramı)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/03-c4-context.md</code> | <code>diagrams/03-c4-context.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>OpenClinica sistemi ve çevresiyle etkileşimleri</li>
+<li>Sistemle etkileşen kullanıcı rolleri (7 farklı rol)</li>
+<li>Dış sistemlerle entegrasyonlar</li>
+</ul>
+<p><strong>Önemli Noktalar:</strong></p>
+<ul>
+<li><strong>İnsan Aktörler:</strong> Site Investigator, Study Coordinator, Subject, Data Manager, Clinical Monitor, Sponsor, System Admin</li>
+<li><strong>Dış Sistemler:</strong> EHR, Lab, Randomization, Email, Statistics Tools</li>
+<li><strong>Protokoller:</strong> HTTPS (kullanıcılar), HL7 FHIR (EHR), HL7 v2 (Lab), REST (Randomization), SMTP (Email), CDISC ODM (Statistics)</li>
+<li><strong>Veri Akışı:</strong> EHR ve Lab'dan VERİ GİRİŞİ, Email ve Statistics'e VERİ ÇIKIŞI</li>
+</ul>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Sistemin tüm paydaşlarıyla kapsamlı etkileşimi</li>
+<li>Standart protokol kullanımı (HL7, CDISC)</li>
+<li>Çift yönlü veri akışı</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-2-c4-container-diagram-konteyner-diyagram%C4%B1">🔷 2. C4 Container Diagram (Konteyner Diyagramı)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/04-c4-container.md</code> | <code>diagrams/04-c4-container.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>OpenClinica'nın ana bileşenleri (konteynerleri)</li>
+<li>3 katmanlı mimari yapı</li>
+</ul>
+<p><strong>Konteynerler:</strong></p>
+<ol>
+<li><strong>Web UI</strong> - JSP/HTML/JS → Stateless presentation</li>
+<li><strong>Application Server</strong> - Java/Spring/Tomcat → Business logic</li>
+<li><strong>Clinical Database</strong> - PostgreSQL → Data storage</li>
+</ol>
+<p><strong>Bağlantı Tablosu:</strong></p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Protocol</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>Web UI</td>
+<td>HTTPS</td>
+<td>Kullanıcı etkileşimi</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>App Server</td>
+<td>HTTP/REST</td>
+<td>İç API</td>
+</tr>
+<tr>
+<td>App Server</td>
+<td>Database</td>
+<td>JDBC/SQL</td>
+<td>Veri kalıcılığı</td>
+</tr>
+<tr>
+<td>EHR</td>
+<td>App Server</td>
+<td>HL7 FHIR</td>
+<td>Hasta verisi import</td>
+</tr>
+<tr>
+<td>Lab</td>
+<td>App Server</td>
+<td>HL7 v2</td>
+<td>Lab sonuçları import</td>
+</tr>
+<tr>
+<td>Randomization</td>
+<td>App Server</td>
+<td>REST</td>
+<td>Tedavi ataması</td>
+</tr>
+<tr>
+<td>App Server</td>
+<td>Email</td>
+<td>SMTP</td>
+<td>Bildirimler</td>
+</tr>
+<tr>
+<td>App Server</td>
+<td>Statistics</td>
+<td>CDISC ODM</td>
+<td>Veri export</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Klasik 3-tier architecture</li>
+<li>Her dış sistem bağımsız bağlantı (zincirleme yok)</li>
+<li>Stateless web tier (ölçeklenebilirlik için önemli)</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-3-c4-component-diagram-bile%C5%9Fen-diyagram%C4%B1">🔷 3. C4 Component Diagram (Bileşen Diyagramı)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/05-c4-component.md</code> | <code>diagrams/05-c4-component.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Application Server içindeki ana bileşenler</li>
+<li>Spring framework kullanımı</li>
+</ul>
+<p><strong>Ana Bileşenler:</strong></p>
+<ol>
+<li><strong>Authentication</strong> - Spring Security</li>
+<li><strong>Study Management</strong> - CRF tasarımı</li>
+<li><strong>Data Entry</strong> - Veri girişi</li>
+<li><strong>Query Management</strong> - Sorgu yönetimi</li>
+<li><strong>Audit Trail</strong> - Denetim kaydı</li>
+<li><strong>Reporting</strong> - Raporlama</li>
+<li><strong>Integration</strong> - Spring Integration</li>
+</ol>
+<p><strong>Bileşen Bağımlılıkları:</strong></p>
+<ul>
+<li>Data Entry → Study Management</li>
+<li>Data Entry → Audit Trail</li>
+<li>Query Management → Audit Trail</li>
+<li>Report → Study Management</li>
+<li>Integration → Study Management</li>
+</ul>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Her işlev ayrı Spring service</li>
+<li>Audit Trail kritik işlemleri kaydeder (Data Entry, Query)</li>
+<li>Spring Security ile merkezi kimlik doğrulama</li>
+<li>Tüm bileşenler database'e direkt erişim (DAO pattern)</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-4-package-diagram-geli%C5%9Ftirme-g%C3%B6r%C3%BCn%C3%BCm%C3%BC">🔷 4. Package Diagram (Geliştirme Görünümü)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/06-package-diagram.md</code> | <code>diagrams/06-package-diagram.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Kod organizasyonu (3 modül)</li>
+<li>Paket bağımlılıkları</li>
+</ul>
+<p><strong>3 Ana Modül:</strong></p>
+<p><strong>1. web module</strong> (org.akaza.openclinica.*)</p>
+<ul>
+<li><code>control</code> - Servlet Controllers</li>
+<li><code>controller</code> - REST Controllers</li>
+<li><code>view</code> - View Helpers</li>
+</ul>
+<p><strong>2. core module</strong> (org.akaza.openclinica.*)</p>
+<ul>
+<li><code>service</code> - Business Services</li>
+<li><code>logic</code> - Business Rules</li>
+<li><code>dao</code> - Data Access Objects</li>
+<li><code>bean</code> - Domain Entities</li>
+<li><code>domain</code> - Domain Objects</li>
+</ul>
+<p><strong>3. ws module</strong> (org.akaza.openclinica.*)</p>
+<ul>
+<li><code>ws</code> - Web Services</li>
+<li><code>integration</code> - HL7/CDISC Adapters</li>
+</ul>
+<p><strong>Katman Bağımlılıkları:</strong></p>
+<pre class="hljs"><code><div>web → service → dao → bean/domain
+ws → service
+</div></code></pre>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Temiz katmanlı mimari (layered architecture)</li>
+<li>Core module merkezi (tüm business logic burada)</li>
+<li>web ve ws modülleri core'u kullanır (tekrar kullanılabilirlik)</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-5-sequence-diagram---uc001-subject-enrollment">🔷 5. Sequence Diagram - UC001 (Subject Enrollment)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/07-sequence-uc001.md</code> | <code>diagrams/07-sequence-uc001.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Hasta kaydı senaryosu</li>
+<li>Adım adım mesaj akışı</li>
+</ul>
+<p><strong>Akış (13 adım):</strong>
+1-5. <strong>Hazırlık:</strong> Form açılır, study konfigürasyonu yüklenir
+6-8. <strong>Kayıt:</strong> Subject verisi girilir, validate edilir, DB'ye INSERT
+9-10. <strong>Opsiyonel:</strong> Randomization (tedavi ataması)
+11-12. <strong>Audit:</strong> Enrollment logu kaydedilir
+13. <strong>Onay:</strong> Kullanıcıya başarı mesajı</p>
+<p><strong>Aktörler:</strong></p>
+<ul>
+<li>Site Investigator (kullanıcı)</li>
+<li>Web UI</li>
+<li>Study Service</li>
+<li>Database</li>
+<li>Audit Service</li>
+</ul>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Her işlem audit trail'e kaydedilir (regulatory requirement)</li>
+<li>Randomization opsiyonel (çalışma tipine göre)</li>
+<li>Validation business layer'da (Study Service)</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-6-state-diagram---query-resolution">🔷 6. State Diagram - Query Resolution</h3>
+<p><strong>Dosya:</strong> <code>diagrams/08-state-diagram.md</code> | <code>diagrams/08-state-diagram.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Discrepancy Note (veri tutarsızlığı notu) yaşam döngüsü</li>
+<li>Durum geçişleri</li>
+</ul>
+<p><strong>Durumlar:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Açıklama</th>
+<th>Sorumlu Kişi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NEW</td>
+<td>Yeni oluşturuldu</td>
+<td>Data Manager</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>Atandı, yanıt bekliyor</td>
+<td>Site Investigator</td>
+</tr>
+<tr>
+<td>ANSWERED</td>
+<td>Yanıt verildi</td>
+<td>Data Manager</td>
+</tr>
+<tr>
+<td>ESCALATED</td>
+<td>Sponsor'a yükseltildi</td>
+<td>Sponsor</td>
+</tr>
+<tr>
+<td>CLOSED</td>
+<td>Çözüldü</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Geçişler:</strong></p>
+<ul>
+<li>NEW → OPEN (atama)</li>
+<li>OPEN → ANSWERED (site yanıt verir)</li>
+<li>ANSWERED → CLOSED (DM kabul eder)</li>
+<li>ANSWERED → OPEN (DM reddeder)</li>
+<li>OPEN → ESCALATED (yükseltme)</li>
+<li>ESCALATED → CLOSED (sponsor çözümleme)</li>
+</ul>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Query resolution critical kalite kontrol mekanizması</li>
+<li>Geri döngü var (ANSWERED → OPEN) - iteratif süreç</li>
+<li>Escalation mekanizması (karmaşık problemler için)</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%B7-7-connectors-view-ba%C4%9Flay%C4%B1c%C4%B1-g%C3%B6r%C3%BCn%C3%BCm%C3%BC">🔷 7. Connectors View (Bağlayıcı Görünümü)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/09-connectors-view.md</code> | <code>diagrams/09-connectors-view.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Tüm sistem bağlantıları (internal + external)</li>
+<li>3 katman + external systems</li>
+</ul>
+<p><strong>Connector Envanteri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From → To</th>
+<th>Protocol</th>
+<th>Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Browser → Web UI</td>
+<td>HTTPS</td>
+<td>External</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Web UI → Controllers</td>
+<td>HTTP/REST</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Controllers → Services</td>
+<td>Method Call</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Services → DAO</td>
+<td>Method Call</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>DAO → Database</td>
+<td>JDBC</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Integration → Services</td>
+<td>Method Call</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>EHR → Integration</td>
+<td>HL7 FHIR</td>
+<td>External</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Lab → Integration</td>
+<td>HL7 v2</td>
+<td>External</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Randomization → Integration</td>
+<td>REST</td>
+<td>External</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Integration → Email</td>
+<td>SMTP</td>
+<td>External</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Integration → Statistics</td>
+<td>Files</td>
+<td>External</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Katmanlar:</strong></p>
+<ol>
+<li><strong>Presentation:</strong> Browser, Web UI</li>
+<li><strong>Application:</strong> Controllers, Services, Integration Adapters</li>
+<li><strong>Data:</strong> DAO, Database</li>
+</ol>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>11 farklı connector tanımlanmış</li>
+<li>Integration Adapters dış sistemler için gateway</li>
+<li>İç bağlantılar method call (aynı JVM), dış bağlantılar network protocols</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%8C-chapter-5-%C3%B6l%C3%A7eklenebilirlik-%C3%A7al%C4%B1%C5%9Fmas%C4%B1-scalability-study">📌 Chapter 5: Ölçeklenebilirlik Çalışması (Scalability Study)</h2>
+<h3 id="%F0%9F%94%B6-1-as-is-architecture-mevcut-mimari">🔶 1. As-Is Architecture (Mevcut Mimari)</h3>
+<p><strong>Dosya:</strong> <code>diagrams/10-scalability-as-is.md</code> | <code>diagrams/10-scalability-as-is.png</code></p>
+<p><strong>Ne gösterir?</strong></p>
+<ul>
+<li>Şu anki deployment mimarisi</li>
+<li>Mevcut kısıtlamalar</li>
+</ul>
+<p><strong>Mevcut Yapı:</strong></p>
+<pre class="hljs"><code><div>Users → Web UI → App Server → Database
+        (HTTPS)    (HTTP)      (JDBC)
+</div></code></pre>
+<p><strong>Kısıtlamalar:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bileşen</th>
+<th>Sorun</th>
+<th>Etki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App Server</td>
+<td>Tek instance</td>
+<td>Single point of failure</td>
+</tr>
+<tr>
+<td>App Server</td>
+<td>Stateful sessions</td>
+<td>Yatay ölçeklenemez</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Tek instance</td>
+<td>Read scaling yok</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Replica yok</td>
+<td>Failover yok</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kapasite:</strong></p>
+<ul>
+<li><strong>~100 concurrent user</strong></li>
+<li><strong>98.5% uptime</strong> (yıllık ~5.5 gün downtime)</li>
+</ul>
+<p><strong>Sorunlar:</strong></p>
+<ul>
+<li>❌ Tek sunucu (SPOF - Single Point of Failure)</li>
+<li>❌ Session state app server'da (horizontal scaling impossible)</li>
+<li>❌ Database replica yok (read bottleneck)</li>
+<li>❌ No failover (high availability yok)</li>
+</ul>
+<p><strong>Sunum Sırasında Vurgulanacaklar:</strong></p>
+<ul>
+<li>Mevcut sistem küçük-orta ölçekli çalışmalar için yeterli</li>
+<li>Scaling yapılamaz (stateful sessions)</li>
+<li>98.5% uptime iyi değil (kritik sistemler için 99.9%+ gerekir)</li>
+<li>To-Be architecture ile karşılaştırma yapılacak</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8E%AF-sunum-i%CC%87pu%C3%A7lar%C4%B1">🎯 Sunum İpuçları</h2>
+<h3 id="s%C4%B1ralama-%C3%B6nerisi">Sıralama Önerisi:</h3>
+<ol>
+<li><strong>Context Diagram</strong> - Big picture (sistem sınırları)</li>
+<li><strong>Container Diagram</strong> - Deployment units</li>
+<li><strong>Component Diagram</strong> - Internal structure</li>
+<li><strong>Package Diagram</strong> - Code organization</li>
+<li><strong>Connectors View</strong> - Integration details</li>
+<li><strong>Sequence Diagram</strong> - Örnek akış</li>
+<li><strong>State Diagram</strong> - Business logic</li>
+<li><strong>As-Is Scalability</strong> - Mevcut durum ve sorunlar</li>
+</ol>
+<h3 id="her-diagram-i%CC%87%C3%A7in-standart-format">Her Diagram İçin Standart Format:</h3>
+<ol>
+<li><strong>&quot;Bu diagram ne gösterir?&quot;</strong> (1 cümle)</li>
+<li><strong>Ana bileşenleri göster</strong> (diagram üzerinde)</li>
+<li><strong>1-2 kritik nokta vurgula</strong></li>
+<li><strong>Sonraki diagram'a geçiş</strong> (&quot;Şimdi içeri zoom yapalım...&quot;)</li>
+</ol>
+<h3 id="zamanlama">Zamanlama:</h3>
+<ul>
+<li>Context: 2 dk</li>
+<li>Container: 2 dk</li>
+<li>Component: 2 dk</li>
+<li>Package: 1.5 dk</li>
+<li>Connectors: 1.5 dk</li>
+<li>Sequence: 2 dk</li>
+<li>State: 1.5 dk</li>
+<li>As-Is: 2 dk
+<strong>TOPLAM: ~15 dakika</strong></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%81-dosya-referanslar%C4%B1">📁 Dosya Referansları</h2>
+<p>Tüm diagramlar burada:</p>
+<pre class="hljs"><code><div>diagrams/
+├── 03-c4-context.png
+├── 04-c4-container.png
+├── 05-c4-component.png
+├── 06-package-diagram.png
+├── 07-sequence-uc001.png
+├── 08-state-diagram.png
+├── 09-connectors-view.png
+└── 10-scalability-as-is.png
+</div></code></pre>
+<hr>
+<p><strong>Son Güncelleme:</strong> 15 Ocak 2026
+<strong>Hazırlayan:</strong> GitHub Copilot
+<strong>Sunum İçin Hazırlandı</strong> ✅</p>
+
+</body>
+</html>

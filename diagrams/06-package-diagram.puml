@@ -1,0 +1,50 @@
+@startuml OpenClinica Package Diagram
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+title OpenClinica Package Diagram (Development View)
+
+package "web module" #LightBlue {
+    package "org.akaza.openclinica.control" as control {
+    }
+    package "org.akaza.openclinica.controller" as controller {
+    }
+    package "org.akaza.openclinica.view" as view {
+    }
+}
+
+package "core module" #LightGreen {
+    package "org.akaza.openclinica.service" as service {
+    }
+    package "org.akaza.openclinica.logic" as logic {
+    }
+    package "org.akaza.openclinica.dao" as dao {
+    }
+    package "org.akaza.openclinica.bean" as bean {
+    }
+    package "org.akaza.openclinica.domain" as domain {
+    }
+}
+
+package "ws module" #LightYellow {
+    package "org.akaza.openclinica.ws" as ws {
+    }
+    package "org.akaza.openclinica.integration" as integration {
+    }
+}
+
+control --> service
+controller --> service
+view ..> bean : uses
+
+service --> dao
+service --> logic
+logic --> dao
+
+dao --> bean
+dao --> domain
+
+ws --> service
+integration --> service
+
+@enduml

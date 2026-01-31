@@ -1,0 +1,42 @@
+@startuml OpenClinica Connectors View
+skinparam linetype ortho
+
+title OpenClinica Connectors View
+
+rectangle "Presentation Layer" #LightBlue {
+    [Browser] as B
+    [Web UI] as WUI
+}
+
+rectangle "Application Layer" #LightGreen {
+    [Controllers] as CTRL
+    [Business Services] as SVC
+    [Integration Adapters] as INTEG
+}
+
+rectangle "Data Layer" #LightYellow {
+    [DAO] as DAO
+    database "Database" as DB
+}
+
+rectangle "EHR" #LightGray as EHR
+rectangle "Lab" #LightGray as LIS
+rectangle "Randomization" #LightGray as RAND
+rectangle "Email" #LightGray as EMAIL
+rectangle "Statistics" #LightGray as STAT
+
+B --> WUI : C1: HTTPS
+WUI --> CTRL : C2: HTTP/REST
+CTRL --> SVC : C3: Method Call
+SVC --> DAO : C4: Method Call
+DAO --> DB : C5: JDBC
+
+INTEG --> SVC : C6: Method Call
+
+EHR --> INTEG : C7: HL7 FHIR
+LIS --> INTEG : C8: HL7 v2
+RAND --> INTEG : C9: REST
+INTEG --> EMAIL : C10: SMTP
+INTEG --> STAT : C11: Files
+
+@enduml

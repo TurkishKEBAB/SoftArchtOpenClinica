@@ -1,0 +1,45 @@
+@startuml OpenClinica C4 Context
+
+title C4 System Context - OpenClinica EDC
+
+skinparam rectangle {
+    BackgroundColor<<person>> #08427B
+    FontColor<<person>> white
+    BackgroundColor<<system>> #1168BD
+    FontColor<<system>> white
+    BackgroundColor<<external>> #999999
+    FontColor<<external>> white
+}
+
+rectangle "Site Investigator" <<person>> as SI
+rectangle "Study Coordinator" <<person>> as SC
+rectangle "Study Subject" <<person>> as SS
+rectangle "Data Manager" <<person>> as DM
+rectangle "Clinical Monitor" <<person>> as CM
+rectangle "Sponsor" <<person>> as SP
+rectangle "System Admin" <<person>> as SA
+
+rectangle "OpenClinica EDC" <<system>> as OC
+
+rectangle "EHR System" <<external>> as EHR
+rectangle "Lab System" <<external>> as LIS
+rectangle "Randomization" <<external>> as RAND
+rectangle "Email Service" <<external>> as EMAIL
+rectangle "Statistics Tools" <<external>> as STAT
+
+SI --> OC : HTTPS
+SC --> OC : HTTPS
+SS --> OC : HTTPS
+DM --> OC : HTTPS
+CM --> OC : HTTPS
+SP --> OC : HTTPS
+SA --> OC : HTTPS
+
+EHR --> OC : HL7 FHIR
+LIS --> OC : HL7 v2
+RAND --> OC : REST
+
+OC --> EMAIL : SMTP
+OC --> STAT : CDISC ODM
+
+@enduml

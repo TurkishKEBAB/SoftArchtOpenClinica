@@ -1,0 +1,21 @@
+@startuml Query State Diagram
+
+title Discrepancy Note State Diagram
+
+[*] --> NEW : Created by DM
+
+state NEW #LightGreen
+state OPEN #LightYellow
+state ANSWERED #LightYellow
+state ESCALATED #Orange
+state CLOSED #LightGray
+
+NEW --> OPEN : Assigned to site
+OPEN --> ANSWERED : Site submits response
+ANSWERED --> CLOSED : DM accepts response
+ANSWERED --> OPEN : DM rejects response
+OPEN --> ESCALATED : DM escalates
+ESCALATED --> CLOSED : Resolved by sponsor
+CLOSED --> [*]
+
+@enduml

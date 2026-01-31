@@ -1,0 +1,38 @@
+@startuml OpenClinica C4 Container
+
+title C4 Container Diagram - OpenClinica EDC
+
+skinparam rectangle {
+    BackgroundColor<<container>> #438DD5
+    FontColor<<container>> white
+    BackgroundColor<<database>> #438DD5
+    FontColor<<database>> white
+    BackgroundColor<<external>> #999999
+    FontColor<<external>> white
+}
+
+actor "Clinical User" as USER
+
+rectangle "OpenClinica EDC Platform" {
+    rectangle "Web UI\nJSP/HTML/JS" <<container>> as WEBUI
+    rectangle "Application Server\nJava/Spring/Tomcat" <<container>> as APP
+    database "Clinical Database\nPostgreSQL" <<database>> as DB
+}
+
+rectangle "EHR System" <<external>> as EHR
+rectangle "Lab System" <<external>> as LIS
+rectangle "Randomization" <<external>> as RAND
+rectangle "Email Service" <<external>> as EMAIL
+rectangle "Statistics" <<external>> as STAT
+
+USER --> WEBUI : HTTPS
+WEBUI --> APP : HTTP/REST
+APP --> DB : JDBC/SQL
+
+EHR --> APP : HL7 FHIR
+LIS --> APP : HL7 v2
+RAND --> APP : REST
+APP --> EMAIL : SMTP
+APP --> STAT : CDISC ODM
+
+@enduml

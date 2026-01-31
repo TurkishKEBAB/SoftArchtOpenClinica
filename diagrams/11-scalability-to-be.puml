@@ -1,0 +1,52 @@
+@startuml Scalability To-Be
+
+title Proposed Architecture (To-Be)
+
+actor "Users\n1000+ concurrent" as U
+
+rectangle "Proposed Deployment" #LightGreen {
+    [NGINX\nLoad Balancer] as LB
+    
+    rectangle "Web Tier" {
+        [Web UI 1] as W1
+        [Web UI 2] as W2
+    }
+    
+    rectangle "App Tier" {
+        [App Server 1] as A1
+        [App Server 2] as A2
+    }
+    
+    [Redis Cache] as CACHE
+    [RabbitMQ] as MQ
+    [Workers] as WK
+    
+    rectangle "Data Tier" {
+        database "Primary DB" as DBP
+        database "Read Replica" as DBR
+    }
+}
+
+U --> LB : HTTPS
+LB --> W1
+LB --> W2
+
+W1 --> A1
+W2 --> A2
+
+A1 --> CACHE
+A2 --> CACHE
+A1 --> MQ
+A2 --> MQ
+
+WK --> MQ
+WK --> DBP
+
+A1 --> DBP : Writes
+A2 --> DBP : Writes
+A1 --> DBR : Reads
+A2 --> DBR : Reads
+
+DBP --> DBR : Replication
+
+@enduml

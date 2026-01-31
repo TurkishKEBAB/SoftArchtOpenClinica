@@ -1,0 +1,22 @@
+@startuml Scalability As-Is
+
+title Current Architecture (As-Is)
+
+actor "Users\n~100 concurrent" as U
+
+rectangle "Current Deployment" #LightCoral {
+    [Web UI] as WUI
+    [App Server\nSingle instance] as APP
+    database "Database\nSingle instance" as DB
+}
+
+U --> WUI : HTTPS
+WUI --> APP : HTTP
+APP --> DB : JDBC
+
+note right of APP
+  Single point of failure
+  Stateful sessions
+end note
+
+@enduml
